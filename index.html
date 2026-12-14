@@ -9,7 +9,7 @@
 <meta property="og:description" content="Laravel developer portfolio in the style of the Persona 5 Royal pause menu.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#e60012">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>★</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23090909' d='M0 0h100v100H0z'/%3E%3Cpath fill='%23df0015' d='M9 9h82v82H9z'/%3E%3Ctext x='50' y='70' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='900' font-size='55' font-style='italic'%3EA7%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;600&display=swap" rel="stylesheet">
@@ -151,6 +151,20 @@ li.sel{text-shadow:none}
  .panel{padding:18px 20px}
 }
 @media(prefers-reduced-motion:reduce){html:focus-within{scroll-behavior:auto}#intro::before{animation:none}}
+
+/* Extra menu and dossier details */
+::selection{background:var(--red);color:#fff}
+.screen::-webkit-scrollbar{width:9px}
+.screen::-webkit-scrollbar-track{background:#111}
+.screen::-webkit-scrollbar-thumb{background:var(--red);border:2px solid #111}
+.screen h2::before{content:"PHANTOM THIEVES  /  ASDDD7";display:block;margin:0 0 5px;padding:2px 8px;background:var(--ink);color:#fff;font:600 10px/1.4 Rubik,sans-serif;letter-spacing:.2em;text-shadow:none;transform:skew(10deg);width:max-content;max-width:100%}
+#list li{transition:transform .2s,color .15s,text-shadow .15s}
+#list li:not(.sel):hover{color:#fff;transform:skewX(-10deg) translateX(10px)}
+#prev .card h3{padding-top:7px;border-bottom:2px solid var(--ink);padding-bottom:5px;margin-bottom:8px}
+.panel p{line-height:1.7}
+.chips li{box-shadow:3px 3px 0 var(--red)}
+.btn:focus-visible,#pause:focus-visible,#intro:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
+@media(max-width:760px){.screen h2::before{font-size:9px;letter-spacing:.13em}.screen::before{width:22vw;right:-9vw}}
 </style>
 </head>
 <body class="m">
