@@ -165,6 +165,50 @@ li.sel{text-shadow:none}
 .chips li{box-shadow:3px 3px 0 var(--red)}
 .btn:focus-visible,#pause:focus-visible,#intro:focus-visible{outline:3px solid var(--gold);outline-offset:5px}
 @media(max-width:760px){.screen h2::before{font-size:9px;letter-spacing:.13em}.screen::before{width:22vw;right:-9vw}}
+
+/* Poster layout inspired by the reference: red stage, original A7 figure, halftone dossier. */
+#menu{display:block;background:#080808;background-image:linear-gradient(112deg,transparent 0 45%,rgba(255,255,255,.04) 45.2% 45.6%,transparent 45.8%)}
+#menu::before{content:"";position:absolute;inset:0 auto 0 0;width:48%;z-index:0;background:linear-gradient(135deg,#ff1827 0%,#bf0010 54%,#64000a 100%);clip-path:polygon(0 0,79% 0,100% 100%,0 100%);box-shadow:inset -25px 0 50px rgba(0,0,0,.35)}
+#menu::after{content:"";position:absolute;inset:0 0 0 auto;width:34%;z-index:0;background-color:#dedede;background-image:radial-gradient(#111 1.2px,transparent 1.5px),repeating-linear-gradient(135deg,transparent 0 24px,rgba(0,0,0,.12) 24px 27px);background-size:9px 9px,auto;clip-path:polygon(17% 0,100% 0,100% 100%,0 100%)}
+#menu .bg{z-index:1;inset:0;background:radial-gradient(rgba(0,0,0,.24) 1px,transparent 1.5px) 0 0/7px 7px;opacity:.38;pointer-events:none}
+#menu .star{display:none}
+#menu .bars{display:none}
+#menu .tag{top:22px;left:auto;right:4vw;z-index:7;background:#f2f2f2;color:#090909;font-size:clamp(15px,1.5vw,22px);padding:4px 18px;box-shadow:5px 5px #090909;transform:skew(-10deg) rotate(-2deg)}
+#menu #list{position:absolute;left:1.6vw;top:50%;z-index:5;width:45vw;padding:0;transform:translateY(-50%) rotate(-4deg)}
+#menu #list li{width:max-content;max-width:100%;font-family:Anton,Impact,sans-serif;font-size:clamp(34px,5.2vw,82px);line-height:.98;letter-spacing:-.025em;color:#fff;-webkit-text-stroke:1px #080808;text-shadow:4px 5px 0 #080808,7px 8px 0 rgba(0,0,0,.45);padding:0 .12em;margin:3px 0}
+#menu #list li.sel{color:#df0015;-webkit-text-stroke:1px #fff;text-shadow:3px 4px 0 #080808;transform:translateX(20px) rotate(-1deg) scale(1.04)}
+#menu #list li.sel::before{inset:-.04em -.12em;background:#f5f4ef;box-shadow:8px 7px 0 #080808;transform:skew(-8deg) rotate(-1deg)}
+#menu #list li.sel::after{left:-.72em;color:#df0015;-webkit-text-stroke:0;text-shadow:2px 2px #080808}
+#menu .phantom{position:absolute;z-index:3;left:32%;top:7%;bottom:0;width:39%;pointer-events:none;filter:drop-shadow(11px 8px 0 #000)}
+#menu .phantom::before{content:"";position:absolute;left:4%;right:2%;top:34%;bottom:-4%;background:#d7d7d7;clip-path:polygon(32% 0,70% 2%,100% 30%,80% 100%,0 100%,10% 28%);border:9px solid #050505}
+#menu .phantom::after{content:"";position:absolute;z-index:2;left:8%;right:-9%;top:40%;height:30%;background:#d00010;clip-path:polygon(0 43%,68% 0,100% 12%,69% 47%,100% 79%,70% 100%,22% 70%);transform:rotate(-11deg)}
+#menu .phantom i{position:absolute;z-index:3;left:26%;top:7%;width:43%;height:37%;background:#080808;border:9px solid #080808;border-radius:48% 42% 45% 35%;transform:rotate(7deg);box-shadow:inset 0 0 0 5px #e5e5e5}
+#menu .phantom i::before{content:"";position:absolute;left:-16%;right:-11%;top:43%;height:16%;background:#df0015;transform:rotate(-12deg);border:4px solid #050505}
+#menu .phantom i::after{content:"";position:absolute;left:11%;right:4%;top:56%;height:20%;background:#eee;clip-path:polygon(0 0,100% 12%,76% 100%,20% 84%)}
+#menu .phantom b{position:absolute;z-index:4;left:7%;bottom:3%;font:400 clamp(100px,19vw,300px)/.8 Anton,Impact,sans-serif;letter-spacing:-.08em;color:#080808;transform:rotate(-9deg);text-shadow:5px 5px #eee}
+#menu #prev{position:absolute;right:4vw;top:25%;z-index:6;width:25vw;padding:0}
+#menu #prev .card{min-height:190px;padding:25px 24px;background:#f4f3ef;border:5px solid #080808;border-left:14px solid #df0015;box-shadow:9px 9px #080808;clip-path:polygon(0 0,100% 2%,98% 100%,2% 97%)}
+#menu #prev .card::before{content:"THE PHANTOM THIEF";display:block;margin:-4px 0 10px;color:#777;font:600 10px Rubik,sans-serif;letter-spacing:.2em}
+#menu #prev .card::after{right:12px;top:11px;color:#777}
+#menu #prev h3{font-size:clamp(27px,3vw,48px);color:#080808;border-bottom:3px solid #df0015;margin-bottom:8px;padding-bottom:4px}
+#menu #prev p{font-size:clamp(13px,1.1vw,17px);line-height:1.45;font-weight:600}
+#menu .keys{left:auto;right:4vw;bottom:20px;z-index:7;width:32vw;color:#090909;text-align:right;text-shadow:1px 1px #fff;font-size:11px}
+#menu .keys kbd{border:2px solid #080808;box-shadow:3px 3px #080808;background:#f5f4ef;padding:0 8px;margin-left:12px}
+@media(max-width:760px){
+ #menu::before{width:100%;height:58%;clip-path:polygon(0 0,100% 0,82% 100%,0 89%)}
+ #menu::after{inset:auto 0 0;width:100%;height:37%;clip-path:polygon(16% 0,100% 0,100% 100%,0 100%)}
+ #menu .tag{top:14px;right:16px}
+ #menu #list{left:3vw;top:43%;width:63vw;transform:translateY(-50%) rotate(-4deg)}
+ #menu #list li{font-size:clamp(35px,9vw,64px);line-height:1;margin:3px 0}
+ #menu .phantom{left:36%;top:23%;bottom:31%;width:62%;opacity:.78}
+ #menu .phantom b{font-size:clamp(90px,30vw,190px)}
+ #menu #prev{left:auto;right:5vw;top:auto;bottom:7%;width:72vw}
+ #menu #prev .card{min-height:0;padding:14px 17px}
+ #menu #prev h3{font-size:clamp(26px,8vw,40px)}
+ #menu #prev p{font-size:13px}
+ #menu .keys{display:none}
+}
+@media(max-height:650px) and (min-width:761px){#menu #list li{font-size:clamp(30px,7vh,58px);margin:0}#menu #prev{top:22%}#menu #prev .card{min-height:0}.phantom{top:2%!important}}
 </style>
 </head>
 <body class="m">
@@ -173,6 +217,7 @@ li.sel{text-shadow:none}
 <div class="bg"><i class="star">★</i></div>
 <div class="bars"><b></b><b></b><b></b></div>
 <div class="tag">asddd7 / Phantom Thief</div>
+<div class="phantom" aria-hidden="true"><i></i><b>A7</b><span></span></div>
 <ul id="list">
 <li style="--i:0" data-t="status" data-n="Status" data-d="Check the thief's profile: codename, arcana, role and weaknesses.">Status</li>
 <li style="--i:1" data-t="persona" data-n="Persona" data-d="Review every skill card in the stack.">Persona</li>
