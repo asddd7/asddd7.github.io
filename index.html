@@ -209,6 +209,31 @@ li.sel{text-shadow:none}
  #menu .keys{display:none}
 }
 @media(max-height:650px) and (min-width:761px){#menu #list li{font-size:clamp(30px,7vh,58px);margin:0}#menu #prev{top:22%}#menu #prev .card{min-height:0}.phantom{top:2%!important}}
+
+/* Punchier Persona-style transitions */
+#menu.show #list li{animation:command-in .62s cubic-bezier(.16,1,.3,1) backwards;animation-delay:calc(var(--i)*65ms + 100ms)}
+@keyframes command-in{0%{opacity:0;clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:translate(-80vw,18px) rotate(-12deg) scale(.82)}68%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translate(12px,-4px) rotate(2deg) scale(1.05)}100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}}
+#menu.show .phantom{animation:phantom-slam .78s cubic-bezier(.16,1,.3,1) both;animation-delay:90ms}
+@keyframes phantom-slam{0%{opacity:0;transform:translate(12vw,7vh) scale(1.22) rotate(9deg)}68%{opacity:1;transform:translate(-1vw,-1vh) scale(.97) rotate(-2deg)}100%{opacity:1;transform:translate(0) scale(1) rotate(0)}}
+#menu.show .phantom::after{animation:red-slash .55s cubic-bezier(.16,1,.3,1) both;animation-delay:380ms;transform-origin:left center}
+@keyframes red-slash{0%{clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:translateX(-14%) rotate(-11deg)}100%{clip-path:polygon(0 43%,68% 0,100% 12%,69% 47%,100% 79%,70% 100%,22% 70%);transform:translateX(0) rotate(-11deg)}}
+#menu.show #prev .card{animation:dossier-pop .56s cubic-bezier(.16,1,.3,1) backwards;animation-delay:280ms}
+@keyframes dossier-pop{0%{opacity:0;transform:translateX(13vw) rotate(7deg) scale(.86);clip-path:polygon(100% 0,100% 0,100% 100%,100% 100%)}75%{opacity:1;transform:translateX(-8px) rotate(-1deg) scale(1.02)}100%{opacity:1;transform:translateX(0) rotate(0) scale(1);clip-path:polygon(0 0,100% 2%,98% 100%,2% 97%)}}
+#wipe{background:linear-gradient(105deg,var(--red) 0 55%,#fff 55% 58%,#080808 58% 70%,var(--paper) 70%);filter:drop-shadow(0 0 12px rgba(0,0,0,.7))}
+#wipe.go{animation:wipe .72s cubic-bezier(.76,0,.18,1)}
+@keyframes wipe{0%{clip-path:polygon(-55% 0,-55% 0,-75% 100%,-75% 100%)}42%,58%{clip-path:polygon(-45% 0,145% 0,125% 100%,-65% 100%)}100%{clip-path:polygon(155% 0,155% 0,175% 100%,175% 100%)}}
+.screen.on{animation:screen-cut .56s cubic-bezier(.2,.8,.2,1) both}
+@keyframes screen-cut{0%{opacity:.45;clip-path:polygon(0 0,0 0,0 100%,0 100%);transform:translateX(-2vw) skewX(-2deg)}70%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);transform:translateX(0) skewX(0)}100%{opacity:1;clip-path:none;transform:none}}
+.screen.on .panel,.screen.on .skill,.screen.on>.btn{animation:card-impact .52s cubic-bezier(.2,1.25,.35,1) backwards}
+.screen.on .panel:nth-of-type(2),.screen.on .skill:nth-child(2){animation-delay:70ms}
+.screen.on .skill:nth-child(3){animation-delay:110ms}
+.screen.on .skill:nth-child(4){animation-delay:150ms}
+.screen.on .skill:nth-child(5){animation-delay:190ms}
+.screen.on .skill:nth-child(6){animation-delay:230ms}
+@keyframes card-impact{0%{opacity:0;transform:translateY(38px) rotate(3deg) scale(.94);clip-path:polygon(0 0,0 0,0 100%,0 100%)}70%{opacity:1;transform:translateY(-4px) rotate(-.5deg) scale(1.01)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1);clip-path:polygon(0 0,100% 3%,99% 100%,1% 97%)}}
+#menu #list li.sel::before{animation:selection-slam .24s cubic-bezier(.16,1,.3,1) both}
+@keyframes selection-slam{0%{transform:translateX(-30px) skew(-18deg) scaleX(.1);opacity:.4}100%{transform:skew(-8deg) rotate(-1deg) scaleX(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#menu.show #list li,#menu.show .phantom,#menu.show .phantom::after,#menu.show #prev .card,.screen.on,.screen.on .panel,.screen.on .skill,.screen.on>.btn{animation:none!important;transform:none!important;clip-path:none!important}}
 </style>
 </head>
 <body class="m">
@@ -249,13 +274,13 @@ li.sel{text-shadow:none}
 <div class="panel"><h3>MyDaily: The Phantom Planner</h3>
 <p>A personal planner on Laravel 13 with recurring tasks, daily to-dos, finance tracking with receipt OCR, notes, a file manager, push notifications and two chat bots (Morgana on WhatsApp, Oracle on Telegram).</p>
 <ul class="chips"><li>Laravel 13</li><li>PHP 8.3</li><li>MySQL</li><li>Vite</li><li>Firebase</li><li>Cloudflare</li></ul>
-<a class="btn" href="https://mydaily.infinityfreeapp.com" target="_blank" rel="noopener">Live hideout</a><a class="btn" href="https://github.com/asddd7/mydaily" target="_blank" rel="noopener">Source</a></div>
+<a class="btn" href="https://github.com/asddd7/mydaily" target="_blank" rel="noopener">Source on GitHub</a></div>
 <div class="panel"><h3>New palace detected...</h3><p>Coming soon.</p></div>
 </section>
 
 <section class="screen" id="contact"><h2>Calling Card</h2>
 <div class="panel"><p>Want to team up or send me a Calling Card? Find me on GitHub and I will see it.</p></div>
-<a class="btn w" href="https://github.com/asddd7" target="_blank" rel="noopener">GitHub</a><a class="btn w" href="https://mydaily.infinityfreeapp.com" target="_blank" rel="noopener">MyDaily</a>
+<a class="btn w" href="https://github.com/asddd7" target="_blank" rel="noopener">GitHub</a>
 </section>
 
 <button id="pause" aria-label="Open pause menu">❚❚ Menu</button>
