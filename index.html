@@ -290,8 +290,9 @@ li.sel{text-shadow:none}
 
 <script>
 var $=function(s){return document.querySelector(s)},menu=$('#menu'),items=[].slice.call(document.querySelectorAll('#list li')),
-card=$('#prev .card'),wipe=$('#wipe'),sel=0,view='menu',busy=false;
+card=$('#prev .card'),wipe=$('#wipe'),sel=0,view='menu',busy=false,routeTimers=[];
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('calm');
+history.replaceState({asddd7Portfolio:true,screen:'menu'},'');
 function pick(i){
   sel=(i+items.length)%items.length;
   items.forEach(function(e,k){e.classList.toggle('sel',k===sel)});
@@ -307,12 +308,29 @@ function show(to){
   else document.querySelector('#'+to).scrollTop=0;
   view=to;
 }
-function go(to){
-  if(busy||to===view)return;busy=true;
+function navigateView(to,fromHistory){
+  if(fromHistory){routeTimers.forEach(clearTimeout);routeTimers=[];busy=false}
+  else if(busy||to===view)return;
+  if(to===view){busy=false;return}
+  busy=true;
   if(to==='menu'){show(to);busy=false;return}
   wipe.classList.remove('go');void wipe.offsetWidth;wipe.classList.add('go');
-  setTimeout(function(){show(to)},300);setTimeout(function(){busy=false},650);
+  routeTimers.push(setTimeout(function(){show(to)},300));
+  routeTimers.push(setTimeout(function(){busy=false;routeTimers=[]},720));
 }
+function go(to){
+  if(busy||to===view)return;
+  if(to==='menu'){
+    if(history.state&&history.state.asddd7Portfolio&&history.state.screen!=='menu'){history.back();return}
+    navigateView(to,false);return;
+  }
+  history.pushState({asddd7Portfolio:true,screen:to},'');
+  navigateView(to,false);
+}
+addEventListener('popstate',function(e){
+  var target=e.state&&e.state.asddd7Portfolio?e.state.screen:'menu';
+  navigateView(target,true);
+});
 function act(){
   var t=items[sel].dataset.t;
   if(t==='config'){
