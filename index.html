@@ -292,6 +292,21 @@ li.sel{text-shadow:none}
  .screen{scrollbar-width:none}
  .screen::-webkit-scrollbar{display:none}
 }
+
+/* A7 phantom mask artwork */
+#menu .phantom{isolation:isolate;filter:drop-shadow(12px 10px 0 #050505)}
+#menu .phantom::before{left:8%;right:7%;top:27%;bottom:0;background:radial-gradient(rgba(0,0,0,.62) .85px,transparent 1.25px) 0 0/8px 8px,linear-gradient(145deg,#f5f3ec 0%,#ddd 58%,#aaa 100%);clip-path:polygon(18% 0,68% 3%,100% 25%,83% 100%,8% 100%,0 28%);border:0}
+#menu .phantom i{left:27%;top:3%;width:44%;height:39%;background:#050505;border:0;border-radius:0;clip-path:polygon(8% 16%,26% 0,43% 9%,62% 0,78% 13%,100% 7%,90% 38%,83% 72%,56% 100%,20% 91%,0 62%);transform:rotate(6deg);box-shadow:none}
+#menu .phantom i::before{left:15%;right:13%;top:12%;bottom:12%;background:#eee;clip-path:polygon(12% 9%,50% 0,88% 12%,100% 60%,70% 100%,30% 100%,0 57%);transform:none;border:0}
+#menu .phantom i::after{left:17%;right:12%;top:40%;height:24%;background:linear-gradient(160deg,transparent 0 18%,#080808 19% 38%,transparent 39% 55%,#080808 56% 76%,transparent 77%);clip-path:polygon(0 23%,100% 0,90% 82%,58% 57%,12% 100%);transform:rotate(-2deg)}
+#menu .phantom span{position:absolute;z-index:5;left:24%;top:24%;width:48%;height:7%;background:#df0015;clip-path:polygon(0 55%,100% 0,88% 100%,10% 100%);transform:rotate(-8deg);filter:drop-shadow(3px 3px 0 #050505)}
+#menu .phantom b{left:5%;bottom:7%;z-index:6;color:#df0015;font-size:clamp(96px,17vw,270px);line-height:.78;-webkit-text-stroke:3px #f5f3ec;text-shadow:7px 7px 0 #050505,11px 10px 0 rgba(0,0,0,.4);transform:rotate(-9deg)}
+@media(max-width:760px){
+ #menu .phantom::before{top:30%;bottom:0}
+ #menu .phantom i{top:2%;height:41%}
+ #menu .phantom span{top:20%}
+ #menu .phantom b{left:1%;bottom:4%;font-size:clamp(82px,28vw,176px);-webkit-text-stroke:2px #f5f3ec;text-shadow:5px 5px #050505}
+}
 </style>
 </head>
 <body class="m">
